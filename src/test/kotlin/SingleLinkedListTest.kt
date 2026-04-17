@@ -85,14 +85,16 @@ class SingleLinkedListTest {
         }
     }
 
+    @Test
     fun `indexOf works`() {
         list.add(10)
         list.add(20)
         list.add(30)
 
-        assertEquals(2, list.indexOf(20))
+        assertEquals(1, list.indexOf(20))
     }
 
+    @Test
     fun `set works`() {
         list.add(10)
         list.add(20)
@@ -100,5 +102,44 @@ class SingleLinkedListTest {
 
         list[2] = 5
         assertEquals(5, list[2])
+    }
+
+    @Test
+    fun `remove first element`() {
+        list.add(1)
+        list.add(2)
+        list.add(3)
+
+        val removed = list.remove(1)
+
+        assertTrue(removed)
+        assertEquals(2, list.size)
+        assertEquals(2, list[0])
+    }
+
+    @Test
+    fun `iterator iterates all elements`() {
+        list.add(5)
+        list.add(10)
+        list.add(15)
+
+        val result = mutableListOf<Int>()
+
+        for (item in list) {
+            result.add(item)
+        }
+
+        assertEquals(listOf(5, 10, 15), result)
+    }
+
+    @Test
+    fun `operations on empty list`() {
+        assertEquals(0, list.size)
+        assertEquals(-1, list.indexOf(10))
+        assertFalse(list.remove(10))
+
+        assertThrows(IndexOutOfBoundsException::class.java) {
+            list[0]
+        }
     }
 }
