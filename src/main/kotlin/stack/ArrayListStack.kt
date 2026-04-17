@@ -7,9 +7,6 @@ class ArrayListStack(
     private val list: CustomArrayList = CustomArrayList(8)
 ) : Stack, CustomList by list {
 
-    override val isEmpty: Boolean
-        get() = list.size == 0
-
     override fun push(element: Int) {
         list.add(element)
     }
@@ -29,4 +26,7 @@ class ArrayListStack(
 
         return list[list.size - 1]
     }
+
+    override val isEmpty: Boolean
+        get() = list.size == 0
 }
