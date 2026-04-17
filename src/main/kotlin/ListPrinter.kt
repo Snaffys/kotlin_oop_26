@@ -1,10 +1,12 @@
 package org.example
 
-import org.example.list.CustomArrayList
 import org.example.list.CustomList
 
 object ListPrinter {
-//    fun printList(list: ????) {
-//        implement
-//    }
+    fun printList(list: CustomList) {
+        for (i in list) {
+            print("$i ")
+        }
+        println()
+    }
 }
